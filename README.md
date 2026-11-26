@@ -61,6 +61,25 @@ again - it stays stuck in an error state. Manually **disable and re-enable**
 the connection (the toggle next to it on the Connections page) to force
 Companion to actually re-establish it.
 
+### Hog PC's OSC port can be silently blocked by other software
+
+If you're using **Hog PC** (the virtual-console software) rather than a
+physical console, note that its OSC setup screen defaults to `In=7001` /
+`Out=7002` - a *different* pair than the physical console's own defaults
+(see above). Port 7001 also happens to be a common port for unrelated
+software: a **Sentinel LDK** license-dongle service (bundled with some
+lighting-visualization software, e.g. WYSIWYG) binds UDP port 7001 on the PC
+by default. If that service starts first, Hog PC's own OSC listener can
+fail to bind to 7001 with no visible error - OSC traffic from Companion
+simply never arrives, and nothing in either application's UI indicates why.
+
+To check: on Windows, run `Get-NetUDPEndpoint -LocalPort 7001` in
+PowerShell and see which process already owns it. If it's not Hog PC, move
+both sides off 7001 - e.g. set Hog PC's In port to `7000` and this module's
+"Console port (send/receive)" setting to `7000` to match (keeping Out/
+Companion's listen port at `7002`, or whatever you already have configured,
+as long as both sides agree).
+
 ## Reference
 
 All OSC paths and console quirks are documented, with evidence, in

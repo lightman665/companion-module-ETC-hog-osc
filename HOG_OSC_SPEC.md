@@ -55,6 +55,17 @@ anything out of it, regardless of what changed on the receiving end. Worth
 checking first whenever OSC "stops working" on a console this module isn't
 controlling.
 
+**Confirmed (2026-11-26): Hog PC's own OSC setup screen defaults to a
+*different* In/Out pair than the physical console** - `In=7001` / `Out=7002`,
+rather than the console's `In=7000` / `Out=7001` noted above. Since 7001 is
+on both consoles' default list (as In on one, Out on the other), and port
+7001 is a common choice for unrelated software (confirmed: a Sentinel LDK
+license-dongle service, as bundled with lighting-visualization software like
+WYSIWYG, binds UDP 7001 on the PC by default), Hog PC's OSC listener can
+silently fail to bind if that other software's license service is already
+running - no error dialog, OSC just never arrives. See the README's
+troubleshooting section for the diagnostic steps.
+
 ---
 
 ## 3. Confirmed OSC paths (incoming — console → Companion)
